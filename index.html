@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEF Nonprofit Board Structure Designer</title>
+<!--
+═══════════════════════════════════════════════════════════════════════
+  IEF NONPROFIT BOARD STRUCTURE DESIGNER
+  
+  Copyright © 2025 Alayna Marie Weimer. All Rights Reserved.
+  
+  PROPRIETARY AND CONFIDENTIAL
+  
+  CREATOR & COPYRIGHT HOLDER: Alayna Marie Weimer (individual)
+  BUSINESS OPERATOR: IEF Fractional Services (operates under license)
+  PERSONAL BRAND: Discover Your Success with Alayna Marie
+  
+  ✗ UNAUTHORIZED USE PROHIBITED
+  ✗ UNAUTHORIZED COPYING PROHIBITED
+  ✗ UNAUTHORIZED DISTRIBUTION PROHIBITED
+  ✗ UNAUTHORIZED MODIFICATION PROHIBITED
+  
+  This tool is available by paid license only.
+  Use outside of authorized licensed access is strictly prohibited.
+  
+  INTELLECTUAL PROPERTY OWNERSHIP:
+  This work is the sole and exclusive property of Alayna Marie Weimer.
+  IEF Fractional Services operates this tool under revocable license from
+  Alayna Marie Weimer. All intellectual property rights remain exclusively
+  with Alayna Marie Weimer.
+  
+  FOR LICENSING INQUIRIES:
+  Contact: Alayna Marie Weimer
+  Email: alayna@ignitepositivechanges.com
+  
+  Unauthorized access, use, copying, or distribution of this tool 
+  may result in legal action.
+═══════════════════════════════════════════════════════════════════════
+-->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #a8d8f2 0%, #d6b1dc 100%);
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #a8d8f2 0%, #d6b1dc 100%);
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 20px;
+            display: block;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 45%;
+        }
+
+        .powered-by {
+            font-size: 0.9em;
+            color: #000000;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #000000;
+            margin-bottom: 5px;
+        }
+
+        .toolkit-badge {
+            font-size: 0.9em;
+            color: #000000;
+            font-weight: 500;
+        }
+
+        /* Benefits Banner */
+        .benefits-banner {
+            background: linear-gradient(180deg, #ffffff 0%, #d6b1dc 30%);
+            border: 2px solid #a8d8f2;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(168, 216, 242, 0.3);
+        }
+
+        .benefits-banner h2 {
+            color: #2c3e50;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .benefits-banner p {
+            color: #2c3e50;
+            font-weight: 500;
+            margin: 8px 0;
+        }
+
+        /* Main Content */
+        .content-box {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-left: 5px solid #a8d8f2;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .help-text {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            border: 2px solid #e0e6ed;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #a8d8f2;
+            box-shadow: 0 0 0 3px rgba(168, 216, 242, 0.2);
+        }
+
+        /* Checkbox Grid */
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #a8d8f2;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Buttons */
+        .button-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .btn-primary {
+            background: #a8d8f2;
+            color: #000000;
+            font-weight: 700;
+            font-size: 1.2em;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #8ac4e8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(168, 216, 242, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f7fa;
+            color: #2c3e50;
+            border: 2px solid #e0e6ed;
+            font-weight: 600;
+            font-size: 1em;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e6ed;
+        }
+
+        /* Results */
+        .results {
+            display: none;
+            margin-top: 40px;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #a8d8f2 0%, #d6b1dc 100%);
+            color: #000000;
+            font-weight: 500;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(168, 216, 242, 0.4);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-box h3 {
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .result-box .stat {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+
+        .board-member-card {
+            background: white;
+            border: 2px solid #e0e6ed;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .board-member-card h4 {
+            font-size: 1.3em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #a8d8f2;
+        }
+
+        .board-member-card .detail {
+            margin: 10px 0;
+            display: flex;
+            align-items: start;
+        }
+
+        .board-member-card .detail strong {
+            min-width: 180px;
+            color: #525252;
+        }
+
+        .board-member-card .detail span {
+            color: #2c3e50;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .skill-tag {
+            background: #a8d8f2;
+            color: #000000;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .recommendations {
+            background: #f8f9fa;
+            border-left: 5px solid #d6b1dc;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .recommendations h3 {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .recommendations ul {
+            margin-left: 20px;
+        }
+
+        .recommendations li {
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+            border-radius: 12px;
+        }
+
+        .footer-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .footer-text {
+            font-size: 0.95em;
+            margin: 5px 0;
+        }
+
+        .footer-legal {
+            font-size: 0.85em;
+            margin: 8px 0;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.6em;
+            }
+
+            .content-box {
+                padding: 25px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .board-member-card .detail {
+                flex-direction: column;
+            }
+
+            .board-member-card .detail strong {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <img src="data:image/png;base64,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" alt="IEF Logo" class="logo">
+            <p class="powered-by">Powered by Discover Your Success with Alayna Marie</p>
+            <h1>🏛️ IEF Nonprofit Board Structure Designer</h1>
+            <p class="subtitle">Build your ideal board composition with recommended roles, skills, and commitments</p>
+            <p class="toolkit-badge">Part of the Discover Your Success Toolkit</p>
+        </div>
+
+        <!-- Benefits Banner -->
+        <div class="benefits-banner">
+            <h2>🎯 How This Tool Helps Your Organization</h2>
+            <p>✓ <strong>Design your ideal board structure</strong> based on your organization's size and needs</p>
+            <p>✓ <strong>Identify skill gaps</strong> and know exactly what expertise to recruit</p>
+            <p>✓ <strong>Set clear expectations</strong> for time, financial commitments, and responsibilities</p>
+            <p>✓ <strong>Build a balanced board</strong> with the right mix of working vs governance roles</p>
+            <p>✓ <strong>Create recruitment profiles</strong> to attract the right board members</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-box">
+            <form id="boardForm">
+                <!-- Organization Info -->
+                <div class="section">
+                    <h2>🏢 Organization Information</h2>
+                    <div class="form-group">
+                        <label for="orgName">Organization Name *</label>
+                        <input type="text" id="orgName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orgStage">Organization Stage *</label>
+                        <select id="orgStage" required>
+                            <option value="">Select stage...</option>
+                            <option value="startup">Startup (0-2 years, building foundation)</option>
+                            <option value="emerging">Emerging (3-5 years, establishing programs)</option>
+                            <option value="established">Established (5-10 years, scaling impact)</option>
+                            <option value="mature">Mature (10+ years, sustained operations)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="annualBudget">Annual Budget *</label>
+                        <select id="annualBudget" required>
+                            <option value="">Select budget range...</option>
+                            <option value="under100k">Under $100,000</option>
+                            <option value="100k-500k">$100,000 - $500,000</option>
+                            <option value="500k-1m">$500,000 - $1 Million</option>
+                            <option value="1m-5m">$1 Million - $5 Million</option>
+                            <option value="over5m">Over $5 Million</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="programCount">Number of Programs/Service Areas *</label>
+                        <input type="number" id="programCount" min="1" required>
+                        <p class="help-text">How many distinct programs or service areas do you operate?</p>
+                    </div>
+                </div>
+
+                <!-- Board Preferences -->
+                <div class="section">
+                    <h2>👥 Board Preferences</h2>
+                    <div class="form-group">
+                        <label for="boardModel">Preferred Board Model *</label>
+                        <select id="boardModel" required>
+                            <option value="">Select model...</option>
+                            <option value="working">Working Board (hands-on, smaller org, members do the work)</option>
+                            <option value="hybrid">Hybrid Board (mix of governance and hands-on support)</option>
+                            <option value="governance">Governance Board (policy-focused, larger org, staff executes)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="currentBoardSize">Current Board Size (if applicable)</label>
+                        <input type="number" id="currentBoardSize" min="0" value="0">
+                        <p class="help-text">Enter 0 if forming a new board</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="fundraisingGoal">Annual Fundraising Goal *</label>
+                        <select id="fundraisingGoal" required>
+                            <option value="">Select goal...</option>
+                            <option value="minimal">Minimal (Under $50K)</option>
+                            <option value="moderate">Moderate ($50K - $250K)</option>
+                            <option value="substantial">Substantial ($250K - $1M)</option>
+                            <option value="major">Major (Over $1M)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Required Skills -->
+                <div class="section">
+                    <h2>🎯 Required Board Skills & Expertise</h2>
+                    <p style="margin-bottom: 15px;">Select all expertise areas your organization needs:</p>
+                    <div class="checkbox-grid">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skillFinance" name="skills" value="Finance/Accounting">
+                            <label for="skillFinance">Finance/Accounting</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skillLegal" name="skills" value="Legal/Compliance">
+                            <label for="skillLegal">Legal/Compliance</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skillFundraising" name="skills" value="Fundraising/Development">
+                            <label for="skillFundraising">Fundraising/Development</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skillMarketing" name="skills" value="Marketing/Communications">
+                            <label for="skillMarketing">Marketing/Communications</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skillHR" name="skills" value="Human Resources">
+                            <label for="skillHR">Human Resources</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skillProgram" name="skills" value="Program/Service Expertise">
+                            <label for="skillProgram">Program/Service Expertise</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skillTech" name="skills" value="Technology/IT">
+                            <label for="skillTech">Technology/IT</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skillGovernance" name="skills" value="Nonprofit Governance">
+                            <label for="skillGovernance">Nonprofit Governance</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skillCommunity" name="skills" value="Community Connections">
+                            <label for="skillCommunity">Community Connections</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skillAdvocacy" name="skills" value="Advocacy/Policy">
+                            <label for="skillAdvocacy">Advocacy/Policy</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skillGrants" name="skills" value="Grant Writing">
+                            <label for="skillGrants">Grant Writing</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="skillStrategy" name="skills" value="Strategic Planning">
+                            <label for="skillStrategy">Strategic Planning</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <div class="button-container">
+                    <button type="submit" class="btn-primary">🎯 Design My Board Structure</button>
+                </div>
+            </form>
+
+            <!-- Results -->
+            <div id="results" class="results">
+                <div class="result-box">
+                    <h3>Recommended Board Structure</h3>
+                    <p class="stat"><strong id="recommendedSize">0</strong> Board Members</p>
+                    <p class="stat">Board Type: <strong id="boardType">-</strong></p>
+                </div>
+
+                <div class="recommendations">
+                    <h3>📋 Board Composition Overview</h3>
+                    <div id="compositionOverview"></div>
+                </div>
+
+                <h2 style="margin: 40px 0 20px 0; font-size: 1.6em; color: #2c3e50;">👤 Required Board Positions</h2>
+                <div id="boardPositions"></div>
+
+                <div class="recommendations">
+                    <h3>💡 Recruitment Recommendations</h3>
+                    <ul id="recruitmentRecommendations"></ul>
+                </div>
+
+                <div class="recommendations">
+                    <h3>📅 Board Development Timeline</h3>
+                    <ul id="timeline"></ul>
+                </div>
+
+                <!-- Export Options -->
+                <div class="button-container">
+                    <button onclick="downloadReport()" class="btn-secondary">📄 Download Board Plan</button>
+                    <button onclick="copyToClipboard()" class="btn-secondary">📋 Copy to Clipboard</button>
+                    <button onclick="resetForm()" class="btn-secondary">🔄 Start Over</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-title">🌟 Discover Your Success Toolkit</div>
+            <div class="footer-text">Created by Alayna Marie Weimer | Bend, Oregon</div>
+            <div class="footer-text">Operated through IEF Fractional Services under license</div>
+            <div class="footer-legal">© 2025 Alayna Marie Weimer. All Rights Reserved.</div>
+            <div class="footer-legal">🔒 PROPRIETARY & CONFIDENTIAL - Available by paid license only</div>
+            <div class="footer-legal">⚠️ Unauthorized use, copying, or distribution prohibited</div>
+            <div class="footer-legal">This tool is the exclusive property of Alayna Marie Weimer</div>
+            <div class="footer-text" style="margin-top: 15px;">For Licensing Inquiries: alayna@ignitepositivechanges.com</div>
+        </div>
+    </div>
+
+    <script>
+        let formData = {};
+
+        document.getElementById('boardForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            generateBoardStructure();
+            document.getElementById('results').classList.add('show');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        function generateBoardStructure() {
+            // Collect form data
+            formData = {
+                orgName: document.getElementById('orgName').value.trim(),
+                orgStage: document.getElementById('orgStage').value,
+                annualBudget: document.getElementById('annualBudget').value,
+                programCount: parseInt(document.getElementById('programCount').value),
+                boardModel: document.getElementById('boardModel').value,
+                currentBoardSize: parseInt(document.getElementById('currentBoardSize').value) || 0,
+                fundraisingGoal: document.getElementById('fundraisingGoal').value,
+                skills: Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(cb => cb.value)
+            };
+
+            // Calculate recommended board size
+            const recommendedSize = calculateBoardSize();
+            
+            // Generate board positions
+            const positions = generateBoardPositions();
+            
+            // Update UI
+            document.getElementById('recommendedSize').textContent = recommendedSize;
+            document.getElementById('boardType').textContent = getBoardTypeName();
+            
+            displayCompositionOverview(recommendedSize, positions);
+            displayBoardPositions(positions);
+            displayRecruitmentRecommendations();
+            displayTimeline();
+        }
+
+        function calculateBoardSize() {
+            let size = 7; // Base size
+            
+            // Adjust by org stage
+            if (formData.orgStage === 'startup') size += 0;
+            else if (formData.orgStage === 'emerging') size += 2;
+            else if (formData.orgStage === 'established') size += 4;
+            else if (formData.orgStage === 'mature') size += 6;
+            
+            // Adjust by budget
+            if (formData.annualBudget === 'under100k') size += 0;
+            else if (formData.annualBudget === '100k-500k') size += 2;
+            else if (formData.annualBudget === '500k-1m') size += 3;
+            else if (formData.annualBudget === '1m-5m') size += 5;
+            else if (formData.annualBudget === 'over5m') size += 7;
+            
+            // Adjust by programs
+            size += Math.floor(formData.programCount / 2);
+            
+            // Keep within reasonable bounds
+            return Math.min(Math.max(size, 5), 21);
+        }
+
+        function getBoardTypeName() {
+            const types = {
+                'working': 'Working Board',
+                'hybrid': 'Hybrid Board',
+                'governance': 'Governance Board'
+            };
+            return types[formData.boardModel] || 'Board';
+        }
+
+        function generateBoardPositions() {
+            const positions = [];
+            
+            // Always include core officers
+            positions.push({
+                title: 'Board Chair/President',
+                skills: ['Nonprofit Governance', 'Strategic Planning', 'Community Connections'],
+                timeCommitment: '10-15 hours/month',
+                term: '2 years (renewable once)',
+                financialExpectation: getFinancialExpectation('high'),
+                responsibilities: [
+                    'Provide leadership to the board and organization',
+                    'Preside over board meetings',
+                    'Serve as primary liaison to Executive Director',
+                    'Represent organization in community',
+                    'Ensure board fulfills governance responsibilities'
+                ]
+            });
+
+            positions.push({
+                title: 'Vice President',
+                skills: ['Nonprofit Governance', 'Strategic Planning'],
+                timeCommitment: '8-10 hours/month',
+                term: '2 years (renewable once)',
+                financialExpectation: getFinancialExpectation('medium'),
+                responsibilities: [
+                    'Support Board Chair in leadership',
+                    'Chair board meetings in absence of President',
+                    'Lead strategic initiatives as assigned',
+                    'Serve on Executive Committee'
+                ]
+            });
+
+            positions.push({
+                title: 'Treasurer',
+                skills: ['Finance/Accounting'],
+                timeCommitment: '8-12 hours/month',
+                term: '2 years (renewable once)',
+                financialExpectation: getFinancialExpectation('medium'),
+                responsibilities: [
+                    'Oversee financial health of organization',
+                    'Present financial reports to board',
+                    'Chair Finance Committee',
+                    'Review budgets and financial statements',
+                    'Ensure proper financial controls'
+                ]
+            });
+
+            positions.push({
+                title: 'Secretary',
+                skills: ['Nonprofit Governance'],
+                timeCommitment: '6-8 hours/month',
+                term: '2 years (renewable once)',
+                financialExpectation: getFinancialExpectation('medium'),
+                responsibilities: [
+                    'Maintain board records and minutes',
+                    'Ensure legal compliance documentation',
+                    'Manage board communications',
+                    'Coordinate board elections',
+                    'Maintain corporate records'
+                ]
+            });
+
+            // Add at-large members based on skills selected
+            const requiredSkills = formData.skills;
+            const atLargeCount = calculateBoardSize() - 4; // Minus officers
+            
+            for (let i = 0; i < atLargeCount; i++) {
+                const skillIndex = i % requiredSkills.length;
+                const primarySkill = requiredSkills[skillIndex] || 'General Board Member';
+                
+                positions.push({
+                    title: `Board Member - ${primarySkill}`,
+                    skills: [primarySkill, 'Nonprofit Governance'],
+                    timeCommitment: formData.boardModel === 'working' ? '8-10 hours/month' : '5-7 hours/month',
+                    term: '3 years (renewable once)',
+                    financialExpectation: getFinancialExpectation('low'),
+                    responsibilities: [
+                        'Attend all board meetings',
+                        'Serve on at least one committee',
+                        'Contribute expertise in ' + primarySkill,
+                        'Support fundraising efforts',
+                        'Advocate for the organization'
+                    ]
+                });
+            }
+
+            return positions;
+        }
+
+        function getFinancialExpectation(level) {
+            const expectations = {
+                'minimal': { high: '$1,000-$2,500', medium: '$500-$1,000', low: '$250-$500' },
+                'moderate': { high: '$5,000-$10,000', medium: '$2,500-$5,000', low: '$1,000-$2,500' },
+                'substantial': { high: '$10,000-$25,000', medium: '$5,000-$10,000', low: '$2,500-$5,000' },
+                'major': { high: '$25,000+', medium: '$10,000-$25,000', low: '$5,000-$10,000' }
+            };
+            
+            return expectations[formData.fundraisingGoal][level] + ' annually (give or get)';
+        }
+
+        function displayCompositionOverview(size, positions) {
+            const officers = positions.filter(p => ['Board Chair/President', 'Vice President', 'Treasurer', 'Secretary'].includes(p.title));
+            const members = positions.length - officers.length;
+            
+            const html = `
+                <p><strong>Total Board Size:</strong> ${size} members</p>
+                <p><strong>Officers:</strong> 4 (Chair, Vice President, Treasurer, Secretary)</p>
+                <p><strong>At-Large Members:</strong> ${members}</p>
+                <p><strong>Board Model:</strong> ${getBoardTypeName()}</p>
+                <p><strong>Committees Needed:</strong> Executive, Finance, ${formData.skills.length > 3 ? 'Development, ' : ''}${formData.programCount > 2 ? 'Program, ' : ''}Governance</p>
+            `;
+            
+            document.getElementById('compositionOverview').innerHTML = html;
+        }
+
+        function displayBoardPositions(positions) {
+            let html = '';
+            
+            positions.forEach(position => {
+                html += `
+                    <div class="board-member-card">
+                        <h4>${position.title}</h4>
+                        <div class="detail">
+                            <strong>Required Skills:</strong>
+                            <div class="skills-list">
+                                ${position.skills.map(s => `<span class="skill-tag">${s}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <strong>Time Commitment:</strong>
+                            <span>${position.timeCommitment}</span>
+                        </div>
+                        <div class="detail">
+                            <strong>Term Length:</strong>
+                            <span>${position.term}</span>
+                        </div>
+                        <div class="detail">
+                            <strong>Financial Expectation:</strong>
+                            <span>${position.financialExpectation}</span>
+                        </div>
+                        <div class="detail">
+                            <strong>Key Responsibilities:</strong>
+                            <ul style="margin-left: 20px; margin-top: 5px;">
+                                ${position.responsibilities.map(r => `<li>${r}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('boardPositions').innerHTML = html;
+        }
+
+        function displayRecruitmentRecommendations() {
+            const recommendations = [];
+            
+            recommendations.push(`<strong>Priority 1: Fill Officer Positions</strong> - Recruit experienced nonprofit leaders for Chair, Treasurer, and Secretary roles`);
+            
+            if (formData.skills.includes('Finance/Accounting')) {
+                recommendations.push('Prioritize recruiting a CPA, CFO, or financial professional for Treasurer role');
+            }
+            
+            if (formData.skills.includes('Legal/Compliance')) {
+                recommendations.push('Recruit an attorney familiar with nonprofit law for legal oversight');
+            }
+            
+            if (formData.fundraisingGoal !== 'minimal') {
+                recommendations.push('Ensure at least 2-3 board members have fundraising experience or philanthropic connections');
+            }
+            
+            if (formData.skills.includes('Program/Service Expertise')) {
+                recommendations.push('Include board members with direct experience in your program areas');
+            }
+            
+            recommendations.push('Aim for diversity in age, background, ethnicity, and professional experience');
+            recommendations.push('Consider community leaders who can open doors and build partnerships');
+            recommendations.push('Look for members who can commit to the full term and meeting schedule');
+            
+            if (formData.boardModel === 'working') {
+                recommendations.push('Recruit hands-on members willing to roll up sleeves and execute tasks');
+            }
+            
+            document.getElementById('recruitmentRecommendations').innerHTML = 
+                recommendations.map(r => `<li>${r}</li>`).join('');
+        }
+
+        function displayTimeline() {
+            const timeline = [];
+            
+            timeline.push('<strong>Months 1-2:</strong> Identify and recruit Board Chair and Treasurer');
+            timeline.push('<strong>Months 2-3:</strong> Recruit remaining officers (VP, Secretary)');
+            timeline.push('<strong>Months 3-6:</strong> Recruit at-large board members to fill skill gaps');
+            timeline.push('<strong>Month 6:</strong> Hold board orientation and strategic planning retreat');
+            timeline.push('<strong>Ongoing:</strong> Assess board composition annually and fill vacancies as needed');
+            timeline.push('<strong>Year 2+:</strong> Implement term limits and board succession planning');
+            
+            document.getElementById('timeline').innerHTML = 
+                timeline.map(t => `<li>${t}</li>`).join('');
+        }
+
+        function downloadReport() {
+            const currentDate = new Date().toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            const resultsDiv = document.getElementById('results');
+            
+            const htmlContent = `<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Board Structure Plan - ${formData.orgName}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        h1, h2, h3 { color: #2c3e50; }
+        .header { text-align: center; border-bottom: 3px solid #a8d8f2; padding-bottom: 20px; margin-bottom: 30px; }
+        .board-member { background: #f8f9fa; padding: 20px; margin: 15px 0; border-left: 5px solid #a8d8f2; }
+        .skill-tag { background: #a8d8f2; padding: 5px 10px; border-radius: 5px; display: inline-block; margin: 3px; }
+        .footer { margin-top: 40px; padding-top: 20px; border-top: 2px solid #ddd; text-align: center; font-size: 0.9em; }
+        ul { margin-left: 20px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Board Structure Plan</h1>
+        <h2>${formData.orgName}</h2>
+        <p>Generated on ${currentDate}</p>
+    </div>
+    
+    ${resultsDiv.innerHTML}
+    
+    <div class="footer">
+        <p><strong>Created by Alayna Marie Weimer | Discover Your Success with Alayna Marie</strong></p>
+        <p>© 2025 Alayna Marie Weimer. All Rights Reserved.</p>
+        <p>Generated on ${currentDate}</p>
+    </div>
+</body>
+</html>`;
+            
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Board_Structure_Plan_${formData.orgName.replace(/[^a-z0-9]/gi, '_')}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        function copyToClipboard() {
+            const text = document.getElementById('results').innerText;
+            const fullText = `Board Structure Plan
+${formData.orgName}
+
+${text}
+
+Created by Alayna Marie Weimer | Discover Your Success with Alayna Marie
+© 2025 Alayna Marie Weimer. All Rights Reserved.
+Generated on ${new Date().toLocaleDateString('en-US')}`;
+            
+            navigator.clipboard.writeText(fullText).then(() => {
+                alert('Board structure plan copied to clipboard!');
+            }).catch(err => {
+                alert('Failed to copy. Please try again.');
+            });
+        }
+
+        function resetForm() {
+            if (confirm('Are you sure you want to start over? All data will be lost.')) {
+                document.getElementById('boardForm').reset();
+                document.getElementById('results').classList.remove('show');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                formData = {};
+            }
+        }
+    </script>
+</body>
+</html>
